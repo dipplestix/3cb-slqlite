@@ -154,3 +154,21 @@ and once to its submission and performance totals.
 ## Download the database
 
 Download `3cardblind-database.zip` from [the repository's ZIP download](https://github.com/dipplestix/3cb-slqlite/raw/refs/heads/master/3cardblind-database.zip). The archive includes the SQLite snapshot, original Tableau workbook, Python tools, and examples.
+
+## Card ban flags
+
+`cards.css` exports `cards.banned`. The default comes from the Tableau card
+extract's `games_extract."Banned"` column. The separate `ban_list` table
+contains the Beta Helvault ban history. Check the [published main banlist](https://www.3cardblind.com/format-info/banlist)
+for current rules.
+
+The bundled database includes a `card_ban_overrides` table. Its Daze override
+sets the exported flag to 0 and keeps the Tableau value intact in
+`games_extract`. The overrides are maintained manually. To install the
+table and Daze correction after importing a fresh snapshot, run this from
+the extracted folder with your database name:
+
+```sh
+python -c "import sqlite3; from pathlib import Path; db = sqlite3.connect('3cardblind.sqlite'); db.executescript(Path('card_ban_overrides.sql').read_text()); db.close()"
+python export_data.py 3cardblind.sqlite cards cards.css --key card_id --columns card_name banned
+```
