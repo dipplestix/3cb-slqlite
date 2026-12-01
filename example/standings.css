@@ -1,0 +1,9 @@
+/* Generated from the 3 Card Blind SQLite database. */
+[data-3cb-table="monthly_standings"][data-3cb-key="ExamplePlayerAlice"] {
+  --3cb-games: 2;
+  --3cb-score-rate: 0.75;
+}
+[data-3cb-table="monthly_standings"][data-3cb-key="ExamplePlayerBob"] {
+  --3cb-games: 2;
+  --3cb-score-rate: 0.25;
+}
