@@ -153,4 +153,4 @@ and once to its submission and performance totals.
 
 ## Download the database
 
-Download `3cardblind-database.zip` from [GitHub Releases](https://github.com/dipplestix/3cb-slqlite/releases/latest). The archive includes the SQLite snapshot, original Tableau workbook, Python tools, and examples.
+Download `3cardblind-database.zip` from [the repository's ZIP download](https://github.com/dipplestix/3cb-slqlite/raw/refs/heads/master/3cardblind-database.zip). The archive includes the SQLite snapshot, original Tableau workbook, Python tools, and examples.
